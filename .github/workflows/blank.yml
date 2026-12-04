@@ -5,7 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q '*.zip' -d proj
+      - name: Unpack newest zip
+        run: |
+          ls -la
+          f=$(ls -t *.zip | head -n 1)
+          echo "Using: $f"
+          unzip -q "$f" -d proj
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v3
