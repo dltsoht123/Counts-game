@@ -5,12 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack newest zip
+      - name: Unpack newest zip and apply your edits
         run: |
-          ls -la
           f=$(ls -t *.zip | head -n 1)
           echo "Using: $f"
           unzip -q "$f" -d proj
+          if [ -f settings.js ]; then cp settings.js proj/app/src/main/assets/settings.js; echo "Using settings.js from repo"; fi
+          if [ -f index.html ]; then cp index.html proj/app/src/main/assets/index.html; echo "Using index.html from repo"; fi
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v3
