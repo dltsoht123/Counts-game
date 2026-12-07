@@ -5,9 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack newest zip and apply your edits
+      - name: Unpack zip and apply your edits
         run: |
-          f=$(ls -t *.zip | head -n 1)
+          ls -la
+          n=$(ls *.zip 2>/dev/null | wc -l)
+          if [ "$n" -ne 1 ]; then
+            echo "::error::В репозитории должен лежать ровно один zip, сейчас их: $n. Удали старые и оставь только новый."
+            exit 1
+          fi
+          f=$(ls *.zip)
           echo "Using: $f"
           unzip -q "$f" -d proj
           if [ -f settings.js ]; then cp settings.js proj/app/src/main/assets/settings.js; echo "Using settings.js from repo"; fi
